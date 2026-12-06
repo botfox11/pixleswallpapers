@@ -1,0 +1,4 @@
+# build output and private runtime data (settings, Edge profiles)
+app/
+*.zip
+__pycache__/

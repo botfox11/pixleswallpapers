@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pixleswallpapers</title>
+<style>
+  :root {
+    --bg: #0b0c1f; --panel: #14152e; --panel2: #1b1c3a; --line: #2b2c55;
+    --text: #e8e6ff; --muted: #9894c4; --accent: #ffcf6b; --accent2: #ff5fa8; --ok: #5ce0b0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", Tahoma, sans-serif; font-size: 15px; }
+  body { min-height: 100vh; background:
+    radial-gradient(1200px 500px at 80% -10%, #2a1f5c 0%, transparent 60%),
+    radial-gradient(900px 400px at 0% 110%, #3a1740 0%, transparent 60%), var(--bg); }
+  header { display: flex; align-items: center; gap: 14px; padding: 18px 26px 6px; }
+  .logo { width: 40px; height: 40px; image-rendering: pixelated; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: .3px; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .spacer { flex: 1; }
+  main { padding: 8px 26px 26px; display: grid; gap: 18px; }
+  section { background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 18px; }
+  h2 { margin: 0 0 12px; font-size: 15px; color: var(--accent); font-weight: 600; }
+  .hint { color: var(--muted); font-size: 13px; margin: -6px 0 12px; }
+
+  /* monitors */
+  .monwrap { position: relative; height: 170px; direction: ltr; }
+  .mon { position: absolute; border: 2px solid var(--line); border-radius: 8px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    color: #fff; text-shadow: 0 1px 2px #000; transition: border-color .15s, transform .15s; overflow: hidden; }
+  .mon:hover { transform: translateY(-2px); }
+  .mon.sel { border-color: var(--accent); box-shadow: 0 0 0 3px #ffcf6b33; }
+  .mon .num { font-size: 26px; font-weight: 700; line-height: 1; }
+  .mon .nm { font-size: 13px; direction: rtl; }
+  .mon .res { font-size: 11px; opacity: .8; }
+  .mon.covered::after { content: "متوقفة (فيه برنامج مكبّر)"; position: absolute; bottom: 4px; font-size: 10px;
+    direction: rtl; background: #0008; padding: 1px 6px; border-radius: 6px; }
+  .bg-lake { background: linear-gradient(#0d1433, #382c6b 60%, #1a1d4a); }
+  .bg-snow { background: linear-gradient(#081127, #314671 60%, #8592c6); }
+  .bg-tokyo { background: linear-gradient(#070923, #512766 60%, #ff6a2b); }
+  .bg-rooftop { background: linear-gradient(#08080d, #1c1b24 55%, #3a3644); }
+
+  /* scenes */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: var(--panel2); border: 2px solid var(--line); border-radius: 12px; overflow: hidden;
+    cursor: pointer; transition: border-color .15s, transform .15s; }
+  .card:hover { transform: translateY(-2px); border-color: #4a4b88; }
+  .card.on { border-color: var(--accent); }
+  .thumb { position: relative; aspect-ratio: 16 / 9; background: #05061a; }
+  .thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .meta { padding: 10px 12px 12px; display: flex; align-items: flex-start; gap: 8px; }
+  .meta .t { font-weight: 600; }
+  .meta .d { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+  .badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+  .badge { background: #ffcf6b22; color: var(--accent); border-radius: 6px; padding: 1px 7px; font-size: 11.5px; }
+  .all { margin-inline-start: auto; white-space: nowrap; }
+
+  /* controls */
+  button { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 9px; padding: 7px 14px; cursor: pointer; }
+  button:hover { border-color: #5a5b9a; }
+  button.primary { background: var(--accent); color: #241a05; border-color: var(--accent); font-weight: 600; }
+  button.small { padding: 4px 10px; font-size: 12.5px; }
+  button.danger { color: #ff9aa8; }
+  .rows { display: grid; gap: 10px; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .row .lbl { flex: 1; }
+  .row .lbl small { display: block; color: var(--muted); font-size: 12px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; background: transparent; }
+  .seg button.on { background: var(--accent); color: #241a05; font-weight: 600; }
+  .switch { width: 46px; height: 26px; border-radius: 13px; background: #2b2c55; position: relative; cursor: pointer;
+    border: 0; padding: 0; flex: none; }
+  .switch::after { content: ""; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%;
+    background: #cfcdee; transition: right .15s; }
+  .switch.on { background: var(--ok); }
+  .switch.on::after { right: 23px; background: #fff; }
+  .status { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+  .dot.off { background: #ff7a7a; box-shadow: 0 0 8px #ff7a7a; }
+  .err { display: none; background: #3a1530; border: 1px solid #6a2a50; padding: 10px 14px; border-radius: 10px; }
+  .meter { height: 4px; width: 170px; margin-top: 7px; background: #1b1933; border-radius: 2px; overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #46d6ff, #ff4f9a); }
+</style>
+</head>
+<body>
+<header>
+  <canvas class="logo" id="logo" width="16" height="16"></canvas>
+  <div>
+    <h1>pixleswallpapers</h1>
+    <div class="sub">خلفيات متحركة بستايل البيكسل لسطح المكتب</div>
+  </div>
+  <div class="spacer"></div>
+  <span class="status"><span class="dot" id="dot"></span><span id="statusText">شغالة</span></span>
+  <button id="pauseBtn">إيقاف مؤقت</button>
+</header>
+
+<main>
+  <div class="err" id="err">البرنامج مش شغال. افتح pixleswallpapers من سطح المكتب.</div>
+
+  <section>
+    <h2>الشاشات</h2>
+    <p class="hint">اختار شاشة، وبعدين دوس على الخلفية اللي عايزها ليها.</p>
+    <div class="monwrap" id="mons"></div>
+  </section>
+
+  <section>
+    <h2>الخلفيات</h2>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>الإعدادات</h2>
+    <div class="rows">
+      <div class="row">
+        <div class="lbl">السلاسة<small>العالية أنعم في الحركة، والعادية أخف على الجهاز</small></div>
+        <div class="seg" id="fps">
+          <button data-fps="30">عادية</button>
+          <button data-fps="60">عالية</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lbl">ايفكتات مع الأغاني<small>الخلفية بتنبض مع البيز لما تشغّل أي صوت على الجهاز</small>
+          <div class="meter" title="البيز دلوقتي"><i id="bassBar"></i></div></div>
+        <div class="seg" id="fx">
+          <button data-fx="0">مقفولة</button>
+          <button data-fx="1">عادية</button>
+          <button data-fx="2">قوية</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lbl">تبديل تلقائي كل ساعة<small>كل شاشة تتنقل للخلفية اللي بعدها</small></div>
+        <button class="switch" id="auto"></button>
+      </div>
+      <div class="row">
+        <div class="lbl">يشتغل مع الويندوز<small>الخلفية تبدأ لوحدها أول ما الجهاز يفتح</small></div>
+        <button class="switch" id="startup"></button>
+      </div>
+      <div class="row">
+        <div class="lbl">اقفل البرنامج خالص<small>ترجع خلفية الويندوز العادية</small></div>
+        <button class="danger" id="quit">خروج</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const SCENES = [
+    { id: 'lake',  name: 'ليل البحيرة',  desc: 'كوخ منوّر، بحيرة بتتموج، شفق قطبي ويراعات' },
+    { id: 'snow',  name: 'ليل التلج',    desc: 'تلج نازل، بحيرة متجمدة، وراجل تلج جنب الكوخ' },
+    { id: 'tokyo', name: 'طوكيو بالليل', desc: 'برج طوكيو، نيون، قطر وعربيات على الكوبري، ومركب فوانيس' },
+    { id: 'rooftop', name: 'فوق السطح', desc: 'البطل قاعد على حافة السطح والمدينة بالليل تحته' },
+  ];
+  const sceneName = (id) => (SCENES.find((s) => s.id === id) || SCENES[0]).name;
+  let st = null, sel = null;
+
+  const api = (body) => fetch('/api/set', { method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-PXW': '1' }, body: JSON.stringify(body) }).catch(() => {});
+
+  // cards with live previews
+  const cards = document.getElementById('cards');
+  for (const s of SCENES) {
+    const el = document.createElement('div');
+    el.className = 'card'; el.dataset.id = s.id;
+    el.innerHTML = `<div class="thumb"><iframe src="scene.html?scene=${s.id}&fps=30" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="meta"><div><div class="t">${s.name}</div><div class="d">${s.desc}</div><div class="badges"></div></div>
+      <button class="small all" title="حطها على كل الشاشات">لكل الشاشات</button></div>`;
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('.all')) { api({ monitor: 'all', scene: s.id }); return; }
+      if (sel) api({ monitor: sel, scene: s.id });
+    });
+    cards.appendChild(el);
+  }
+
+  function renderMons() {
+    const wrap = document.getElementById('mons');
+    const ms = st.monitors;
+    const minX = Math.min(...ms.map((m) => m.x)), minY = Math.min(...ms.map((m) => m.y));
+    const maxX = Math.max(...ms.map((m) => m.x + m.w)), maxY = Math.max(...ms.map((m) => m.y + m.h));
+    const k = Math.min((wrap.clientWidth - 8) / (maxX - minX), 160 / (maxY - minY));
+    const ox = (wrap.clientWidth - (maxX - minX) * k) / 2;
+    wrap.innerHTML = '';
+    ms.forEach((m) => {
+      const d = document.createElement('div');
+      d.className = `mon bg-${m.scene}` + (m.id === sel ? ' sel' : '') + (m.covered && !st.paused ? ' covered' : '');
+      Object.assign(d.style, { left: ox + (m.x - minX) * k + 3 + 'px', top: (m.y - minY) * k + 4 + 'px',
+        width: m.w * k - 6 + 'px', height: m.h * k - 6 + 'px' });
+      d.innerHTML = `<div class="num">${m.index}</div><div class="nm">${sceneName(m.scene)}</div>
+        <div class="res">${m.w}×${m.h}${m.primary ? ' · الأساسية' : ''}</div>`;
+      d.onclick = () => { sel = m.id; renderMons(); renderCards(); };
+      wrap.appendChild(d);
+    });
+  }
+
+  function renderCards() {
+    for (const el of cards.children) {
+      const on = st.monitors.filter((m) => m.scene === el.dataset.id);
+      el.classList.toggle('on', st.monitors.some((m) => m.id === sel && m.scene === el.dataset.id));
+      el.querySelector('.badges').innerHTML = on.map((m) => `<span class="badge">شاشة ${m.index}</span>`).join('');
+    }
+  }
+
+  function render() {
+    if (!st) return;
+    if (!sel || !st.monitors.some((m) => m.id === sel)) sel = (st.monitors.find((m) => m.primary) || st.monitors[0]).id;
+    renderMons(); renderCards();
+    document.getElementById('dot').className = 'dot' + (st.paused ? ' off' : '');
+    document.getElementById('statusText').textContent = st.paused ? 'متوقفة' : 'شغالة';
+    const pb = document.getElementById('pauseBtn');
+    pb.textContent = st.paused ? 'تشغيل الخلفية' : 'إيقاف مؤقت';
+    pb.className = st.paused ? 'primary' : '';
+    for (const b of document.querySelectorAll('#fps button')) b.classList.toggle('on', +b.dataset.fps === st.fps);
+    for (const b of document.querySelectorAll('#fx button')) b.classList.toggle('on', +b.dataset.fx === st.fx);
+    document.getElementById('auto').classList.toggle('on', st.auto);
+    document.getElementById('startup').classList.toggle('on', st.startup);
+  }
+
+  document.getElementById('pauseBtn').onclick = () => api({ paused: !st.paused });
+  for (const b of document.querySelectorAll('#fps button')) b.onclick = () => api({ fps: +b.dataset.fps });
+  document.getElementById('auto').onclick = () => api({ auto: !st.auto });
+  document.getElementById('startup').onclick = () => api({ startup: !st.startup });
+  document.getElementById('quit').onclick = () => api({ quit: true }).then(() => window.close());
+  addEventListener('resize', () => st && renderMons());
+
+  const es = new EventSource('/api/events');
+  es.onmessage = (ev) => { st = JSON.parse(ev.data); document.getElementById('err').style.display = 'none'; render(); };
+  es.onerror = () => { document.getElementById('err').style.display = 'block'; };
+  // live bass meter, so you can see the program hears the music
+  const bar = document.getElementById('bassBar');
+  let bass = 0, lastA = 0;
+  es.addEventListener('a', (ev) => { bass = +ev.data.split(',')[0] || 0; lastA = performance.now(); });
+  for (const b of document.querySelectorAll('#fx button')) b.onclick = () => api({ fx: +b.dataset.fx });
+  (function meter() {
+    requestAnimationFrame(meter);
+    const v = performance.now() - lastA < 400 && st && st.fx ? bass : 0;
+    bar.style.width = Math.round(v * 100) + '%';
+  })();
+
+  // logo: the tray icon's pixel moon
+  const L = document.getElementById('logo').getContext('2d');
+  const ART = ['................', '.....ooooo......', '...oowwwwwoo..*.', '..owwwwwwo......', '.owwwwwwo.......',
+    '.owwwwwo....+...', 'owwwwwwo........', 'owwwwwwo........', 'owwwwwwwo.......', 'owwwwwwwwo......',
+    '.owwwwwwwwoo..*.', '.owwwwwwwwwwwo..', '..owwwwwwwwwo...', '...oowwwwwoo....', '.+...ooooo......', '................'];
+  const C = { o: '#d6c48c', w: '#fff4c8', '*': '#ffffff', '+': '#96beff' };
+  ART.forEach((row, y) => [...row].forEach((ch, x) => { if (C[ch]) { L.fillStyle = C[ch]; L.fillRect(x, y, 1, 1); } }));
+})();
+</script>
+</body>
+</html>
